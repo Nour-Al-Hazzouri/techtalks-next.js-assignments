@@ -1,0 +1,23 @@
+{
+  "files.exclude": {
+    "**/.git": true,
+    "**/.next": true,
+    "**/node_modules": true,
+    "**/out": true,
+    "**/dist": true,
+    "**/build": true,
+    "**/pnpm-lock.yaml": true,
+    "**/next-env.d.ts": true,
+    "**/tsconfig.tsbuildinfo": true,
+    "**/*.tsbuildinfo": true,
+    "**/.DS_Store": true,
+    "**/AGENTS.md": true,
+    "**/eslint.config.*": true,
+    "**/.gitignore": true,
+    "**/next.config.*": true,
+    "**/package.json": true,
+    "**/pnpm-workspace.yaml": true,
+    "**/tsconfig.json": true,
+    "**/assignment-1/public/*.svg": true
+  }
+}
