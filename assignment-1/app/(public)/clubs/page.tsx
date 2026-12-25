@@ -1,11 +1,5 @@
 import Link from "next/link";
-
-const CLUBS = [
-  { slug: "debate", name: "Debate Club", description: "Public speaking & parliamentary debate" },
-  { slug: "hiking", name: "Hiking Club", description: "Weekend trails & outdoor adventures" },
-  { slug: "photography", name: "Photography Club", description: "Portraits, street & darkroom workshops" },
-  { slug: "robitics", name: "Robotics Club", description: "Autonomous bots & hardware builds" },
-];
+import { CLUBS } from "@/lib/clubs";
 
 export default function ClubsPage() {
   return (
@@ -36,7 +30,7 @@ export default function ClubsPage() {
                   {club.name}
                 </h2>
                 <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
-                  {club.description}
+                  {club.shortDescription}
                 </p>
                 <span className="mt-4 inline-block text-xs font-medium text-zinc-700 dark:text-zinc-300">
                   View club →

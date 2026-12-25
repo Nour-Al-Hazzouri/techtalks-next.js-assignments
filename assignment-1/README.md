@@ -3,13 +3,15 @@
 A university student council web application built with Next.js (App Router) and Tailwind CSS.
 
 > **Exercise Specification:** See [public/campus-clubs.md](./public/campus-clubs.md) for the full assignment prompt and requirements.
+>
+> **Review & Fixes:** See [public/review-fixes.md](./public/review-fixes.md) for instructor review feedback, completed fixes, and the `proxy.ts` challenge.
 
 ---
 
 ## Project Structure & Features
 
 - **Route Groups:** Organized into `(public)`, `(auth)`, and `(admin)` route groups to separate layouts and navigation:
-  - `(public)` — Home (`/`), clubs directory (`/clubs`), individual club pages (`/clubs/debate`, `/clubs/hiking`, `/clubs/photography`, `/clubs/robitics`) with shared banner/tabs (_About_, _Events_, _Members_), event detail pages (`/clubs/<club>/events/[id]`), and a custom club `not-found.tsx`.
+  - `(public)` — Home (`/`), clubs directory (`/clubs`), individual club pages (`/clubs/debate`, `/clubs/hiking`, `/clubs/photography`, `/clubs/robotics`) with shared banner/tabs (_About_, _Events_, _Members_), event detail pages (`/clubs/<club>/events/[id]`), and a custom club `not-found.tsx`.
   - `(auth)` — Shared centered card layout without the public navbar for `/login` and `/register`.
   - `(admin)` — Admin dashboard (`/admin`), `/admin/clubs`, and `/admin/events` sharing the `AdminSidebar` layout with logout support.
 - **Authentication & Route Protection:**

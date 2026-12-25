@@ -4,7 +4,7 @@ const EVENTS = [
   { id: "1", title: "Parliamentary Debate Open", club: "Debate Club", slug: "debate", date: "2026-12-20" },
   { id: "1", title: "Cedars Ridge Day Hike", club: "Hiking Club", slug: "hiking", date: "2026-12-22" },
   { id: "1", title: "Campus Night Walk", club: "Photography Club", slug: "photography", date: "2026-12-26" },
-  { id: "1", title: "Line Follower Workshop", club: "Robotics Club", slug: "robitics", date: "2026-12-28" },
+  { id: "1", title: "Line Follower Workshop", club: "Robotics Club", slug: "robotics", date: "2026-12-28" },
 ];
 
 export default function AdminEventsPage() {

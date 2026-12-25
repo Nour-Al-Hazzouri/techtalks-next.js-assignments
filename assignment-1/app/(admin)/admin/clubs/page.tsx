@@ -4,7 +4,7 @@ const CLUBS = [
   { slug: "debate", name: "Debate Club", members: 24, status: "Active" },
   { slug: "hiking", name: "Hiking Club", members: 38, status: "Active" },
   { slug: "photography", name: "Photography Club", members: 19, status: "Active" },
-  { slug: "robitics", name: "Robotics Club", members: 31, status: "Active" },
+  { slug: "robotics", name: "Robotics Club", members: 31, status: "Active" },
 ];
 
 export default function AdminClubsPage() {
