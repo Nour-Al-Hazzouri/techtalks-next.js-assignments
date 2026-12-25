@@ -13,7 +13,6 @@
     "**/.DS_Store": true,
     "**/AGENTS.md": true,
     "**/eslint.config.*": true,
-    "**/.gitignore": true,
     "**/next.config.*": true,
     "**/package.json": true,
     "**/pnpm-workspace.yaml": true,
