@@ -1,8 +1,9 @@
 import Link from "next/link";
+import { EVENTS } from "@/lib/events";
 
 const SUMMARY_STATS = [
   { label: "Active Clubs", value: "4", detail: "Robotics, Debate, Photography, Hiking" },
-  { label: "Upcoming Events", value: "12", detail: "Scheduled across this semester" },
+  { label: "Upcoming Events", value: String(EVENTS.length), detail: "Scheduled across this semester" },
   { label: "Council Admins", value: "2", detail: "Authorized student council accounts" },
 ];
 

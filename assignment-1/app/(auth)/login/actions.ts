@@ -2,7 +2,8 @@
 
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { AUTH_COOKIE } from "@/lib/auth";
+import { getIronSession } from "iron-session";
+import { type SessionData, sessionOptions } from "@/lib/auth";
 import { ADMIN_USERS } from "@/lib/users";
 
 export interface LoginState {
@@ -25,10 +26,8 @@ export async function loginAction(
   }
 
   const cookieStore = await cookies();
-  cookieStore.set(AUTH_COOKIE, admin.id, {
-    httpOnly: true,
-    path: "/",
-    sameSite: "lax",
-  });
+  const session = await getIronSession<SessionData>(cookieStore, sessionOptions);
+  session.adminId = admin.id;
+  await session.save();
   redirect("/admin");
 }

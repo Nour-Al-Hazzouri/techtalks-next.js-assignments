@@ -1,5 +1,10 @@
-export const courses = [
-    {id: 1, name: "Next.js"},
-    {id: 2, name: "Laravel"},
-    {id: 3, name: "PostgreSQL"},
+export type Course = {
+    id: string,
+    title: string
+}
+
+export const courses: Course[] = [
+    {id: crypto.randomUUID(), title: "Next.js"},
+    {id: crypto.randomUUID(), title: "Laravel"},
+    {id: crypto.randomUUID(), title: "PostgreSQL"},
 ]

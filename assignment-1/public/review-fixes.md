@@ -62,6 +62,23 @@
 
 ---
 
+## Follow-Up Review Fixes
+
+- [x] **1. Update `README.md` (`proxy.ts` and `[...slug]`)**
+  - Updated the README notes (keeping the original history) to reflect that `proxy.ts` was rewritten from scratch and is no longer beyond my comfort level, and that `[...slug]` was removed when consolidating into `clubs/[slug]`.
+
+- [x] **2. Count upcoming events from data instead of hardcoding `12`**
+  - Updated `app/(admin)/admin/page.tsx` to display `EVENTS.length` (`8`) from `lib/events.ts` instead of the hardcoded `"12"`.
+
+  - **My note:** I see, should've used the array's size instead of hardcoding a value.
+
+- [x] **3. Sign/encrypt the session cookie with `iron-session`**
+  - Replaced the raw `"admin-1"` cookie value with an encrypted `iron-session` cookie (`lib/auth.ts`), updating `loginAction`, `logoutAction`, and `proxy.ts`.
+
+  - **My note:** Oh, so just like when storing a password as we hash the value so that not even the owner of the app can see them, same concept is applicable for cookie that only the actual user can actually access what he's supposed to.
+
+---
+
 ## Before Resubmitting
 
 - [x] Run `pnpm build` before submitting (dev mode hides issues like #1).
