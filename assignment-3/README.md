@@ -2,6 +2,8 @@
 
 REST API for Dr. Rana's dental clinic built with Next.js 16 Route Handlers to prevent double bookings.
 
+> **Live Browser View:** Open `http://localhost:3000/appointments` (or click **View Appointments** from `/`) to see live entries and hit **Reload** after testing endpoints for easier assessment.
+
 ## Context Files
 
 - [Session 10 — Next.js Route Handlers and REST APIs](./public/10-%20Session%2010%20-%20Next.js%20Route%20Handlers%20and%20REST%20APIs.md) — workshop notes used as reference.
