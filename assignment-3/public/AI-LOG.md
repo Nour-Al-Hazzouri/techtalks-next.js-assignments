@@ -19,6 +19,16 @@
 >
 > Implement `appointments.ts` with the agreed types and in-memory array, and add `GET` and `POST` in `app/api/appointments/route.ts` following the `assignment-2` pattern with comments (adapted for appointments). Leave `[id]/route.ts` empty for now so I can review the structure first.
 
+### 3. Dynamic Route Handlers (`GET`, `PATCH`, `PUT`, `DELETE`) (2026-12-30)
+
+> Implement `app/api/appointments/[id]/route.ts` using `params` to parse the numeric ID from the URL:
+> - `GET` — return the matching appointment (`200`), or `404` if not found.
+> - `PATCH` — partially update only the provided valid fields (`200`).
+> - `PUT` — replace the full appointment object (`200`).
+> - `DELETE` — remove the entry with `splice` (`204`).
+>
+> Include full validation, status codes, `409` conflict checks, and clear comments.
+
 ---
 
 ## Mistakes AI Made & Fixes
@@ -34,8 +44,20 @@ Failed to type check.
 
 **Fix:** Added minimal boilerplate `GET` handler (`501 Not Implemented`) so Next.js recognizes the file as a valid route module until `GET`, `PATCH`, and `DELETE` are implemented.
 
+### 2. Duplicated helper logic across route files
+
+AI copied the same helper functions (`toMinutes`, `isValidDate`, `isValidTime`, conflict checking, and `ALLOWED_STATUSES`) into both `app/api/appointments/route.ts` and `app/api/appointments/[id]/route.ts`, violating separation of concerns and reusability.
+
+**What I told AI to do:** Extract shared functions into separate modules (one file per function) and import them where needed instead of rewriting them.
+
+**Fix:** Created `app/lib/logic/` with single-purpose modules (`parseId.ts`, `toMinutes.ts`, `isValidDate.ts`, `isValidTime.ts`, `hasSlotConflict.ts`), exported `ALLOWED_STATUSES` from `app/lib/appointments.ts`, and updated both route files to import and reuse them.
+
 ---
 
 ## How the `409` Conflict Check Works
 
-_(To be written in my own words once finalized.)_
+First, the date is validated to make sure it follows one standard format (`YYYY-MM-DD`) and is a real calendar date, avoiding mismatches or formatting conflicts. Next, the time (`HH:MM`) is converted into minutes since midnight so it can be compared mathematically.
+
+Using `Math.abs(existingMinutes - requestedMinutes) < 30`, the API checks active (non-cancelled) appointments on the same date (and skips the appointment's own ID during updates). If the gap between the two appointments is less than 30 minutes, it returns `409 Conflict` because two appointments cannot overlap or be too close together. If the gap is met against every active appointment on that day, the booking is allowed.
+
+Overall, most of the code handles validation so bad formats or wrong data types cannot sneak in; the rest performs standard read, create, update, replace, or delete operations using the numeric ID parsed from the URL.

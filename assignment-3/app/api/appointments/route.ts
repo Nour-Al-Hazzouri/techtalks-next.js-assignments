@@ -1,27 +1,13 @@
 import {
+  ALLOWED_STATUSES,
   Appointment,
   AppointmentStatus,
   MIN_GAP_MINUTES,
   appointments,
 } from "@/app/lib/appointments";
-
-// Convert "HH:MM" into total minutes since midnight for gap comparison
-function toMinutes(time: string): number {
-  const [hours, minutes] = time.split(":").map(Number);
-  return hours * 60 + minutes;
-}
-
-// Validate YYYY-MM-DD format and ensure it represents a real calendar date
-function isValidDate(date: string): boolean {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return false;
-  const parsed = new Date(`${date}T00:00:00Z`);
-  return !Number.isNaN(parsed.getTime()) && parsed.toISOString().startsWith(date);
-}
-
-// Validate 24-hour HH:MM format (00:00 to 23:59)
-function isValidTime(time: string): boolean {
-  return /^([01]\d|2[0-3]):[0-5]\d$/.test(time);
-}
+import { hasSlotConflict } from "@/app/lib/logic/hasSlotConflict";
+import { isValidDate } from "@/app/lib/logic/isValidDate";
+import { isValidTime } from "@/app/lib/logic/isValidTime";
 
 // 1. Get the appointments list
 export async function GET() {
@@ -89,16 +75,11 @@ export async function POST(request: Request) {
   }
 
   // Default status to "pending" when omitted; otherwise validate against allowed values
-  const allowedStatuses: AppointmentStatus[] = [
-    "pending",
-    "confirmed",
-    "cancelled",
-  ];
   let appointmentStatus: AppointmentStatus = "pending";
   if (status !== undefined) {
     if (
       typeof status !== "string" ||
-      !allowedStatuses.includes(status as AppointmentStatus)
+      !ALLOWED_STATUSES.includes(status as AppointmentStatus)
     ) {
       return Response.json(
         { error: "invalid status (expected pending, confirmed, or cancelled)" },
@@ -110,17 +91,9 @@ export async function POST(request: Request) {
 
   const trimmedDate = date.trim();
   const trimmedTime = time.trim();
-  const requestedMinutes = toMinutes(trimmedTime);
 
   // Check for slot conflicts on the same date (ignore cancelled appointments)
-  const hasConflict = appointments.some((existing) => {
-    if (existing.status === "cancelled") return false;
-    if (existing.date !== trimmedDate) return false;
-    const existingMinutes = toMinutes(existing.time);
-    return Math.abs(existingMinutes - requestedMinutes) < MIN_GAP_MINUTES;
-  });
-
-  if (hasConflict) {
+  if (appointmentStatus !== "cancelled" && hasSlotConflict(trimmedDate, trimmedTime)) {
     return Response.json(
       { error: `slot conflicts with an existing appointment (minimum ${MIN_GAP_MINUTES}-minute gap required)` },
       { status: 409 }

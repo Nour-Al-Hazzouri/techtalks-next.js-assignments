@@ -7,7 +7,7 @@
 ## 1. Fixed Requirements (from assignment brief)
 
 - **Stack:** Next.js 16 Route Handlers (`route.ts`), using Session 10 patterns (`NextResponse` / `Response.json`, `lib/` in-memory array, `Math.max(...) + 1` numeric IDs).
-- **Reference pattern:** Mirror the `GET` / `POST` structure from `assignment-2/app/api/courses/route.ts` (adapted for appointments).
+- **Reference pattern:** Mirror the `GET` / `POST` structure from [`assignment-2/app/api/courses/route.ts`](../../assignment-2/app/api/courses/route.ts) (adapted for appointments).
 - **Data shape (`lib/appointments.ts`):**
   ```ts
   export type AppointmentStatus = "pending" | "confirmed" | "cancelled";

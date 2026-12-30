@@ -1,10 +1,3 @@
-> [!info] Session Guide
-> Next.js Route Handlers and REST APIs workshop
-> Continuing from [[9- Session 9 - Rendering Strategies]].
-> Instructor: Khaled
-
----
-
 ## Table of Contents
 
 - [1. Frontend, Backend, and APIs](#1-frontend-backend-and-apis)

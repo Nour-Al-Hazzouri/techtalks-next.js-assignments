@@ -1,6 +1,12 @@
 // Allowed appointment statuses
 export type AppointmentStatus = "pending" | "confirmed" | "cancelled";
 
+export const ALLOWED_STATUSES: AppointmentStatus[] = [
+  "pending",
+  "confirmed",
+  "cancelled",
+];
+
 // Shape of a single appointment record
 export type Appointment = {
   id: number;
