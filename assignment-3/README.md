@@ -3,6 +3,8 @@
 REST API for Dr. Rana's dental clinic built with Next.js 16 Route Handlers to prevent double bookings.
 
 > **Live Browser View:** Open `http://localhost:3000/appointments` (or click **View Appointments** from `/`) to see live entries and hit **Reload** after testing endpoints for easier assessment.
+>
+> **Review & Fixes:** See [public/instructor-review.md](./public/instructor-review.md) for instructor review feedback, completed fixes, and notes.
 
 ## Context Files
 
@@ -33,6 +35,11 @@ REST API for Dr. Rana's dental clinic built with Next.js 16 Route Handlers to pr
 | `PATCH`  | `/api/appointments/[id]`  | Partially update       | `200`          |
 | `PUT`    | `/api/appointments/[id]`  | Replace appointment    | `200`          |
 | `DELETE` | `/api/appointments/[id]`  | Delete appointment     | `204`          |
+
+## Review Fixes
+
+- **Reject past dates:** Updated [app/lib/logic/isValidDate.ts](./app/lib/logic/isValidDate.ts) to reject dates earlier than today (UTC `YYYY-MM-DD`), returning `400` across `POST`, `PATCH`, and `PUT`.
+- **Fix lint error in `/appointments`:** Moved the initial fetch in [app/appointments/page.tsx](./app/appointments/page.tsx) into an async `fetchInitial` function inside `useEffect` (with a `cancelled` flag) to resolve `react-hooks/set-state-in-effect`.
 
 ## Run Locally
 

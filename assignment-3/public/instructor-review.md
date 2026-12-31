@@ -1,0 +1,19 @@
+# Assignment 3 — Instructor Review & Fixes
+
+## Clinic API
+
+I tried to break it, and it held up. Double bookings, 10:05 after 10:00, fake dates, broken JSON, restoring a cancelled booking into a taken slot: all rejected with the right code. You also added the 30-minute gap without being asked. That's thinking like the clinic, not just like a coder.
+
+---
+
+## Fixes
+
+- [x] **1. Reject dates in the past**
+  - Currently accepts a booking in `2020`.
+  - Reject dates in the past.
+
+- [x] **2. Fix lint error in `/appointments` (`setState` inside `useEffect`)**
+  - The lint command shows one error in `/appointments`, about `setState` inside `useEffect`.
+  - Read it, then explain to me why React warns about it.
+
+  - **My note:** From what I understand, `useEffect` is used in order to trigger a specific functionality after React is done rendering the component. And `useState` actually does quite the opposite of re-rendering the component in order to render a new state once the state is updated. So, if `useState` is introduced inside of `useEffect`, in some cases they might trigger a cascading effect of updating state and re-rendering it, and might even cause an infinite loop, such as `while(true)`. So, we should be careful using them together.

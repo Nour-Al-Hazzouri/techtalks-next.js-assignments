@@ -56,3 +56,11 @@
 Don't trust the `201`. Always check that the data really changed.
 
 > **Additional note:** I spent 1 hour making sure broken JSON returned `status: 500`, only to realize the review actually asked for `400`. I frequently misunderstand the question and find out halfway through the code or even after finishing XD
+
+---
+
+## Follow-Up Review Fixes
+
+- [x] **1. Allow numeric strings like `"2048"` as `title`**
+  - New courses are saved now, but `"2048"` was rejected because `!Number.isNaN(Number(title))` blocked any text that looks like a number.
+  - Removed the numeric-string check in `app/api/courses/route.ts` so validation only checks that `title` is a non-empty string (`typeof title === "string"` and `title.trim().length > 0`).

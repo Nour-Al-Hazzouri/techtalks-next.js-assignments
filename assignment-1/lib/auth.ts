@@ -6,10 +6,13 @@ export interface SessionData {
   adminId?: string;
 }
 
+const sessionSecret = process.env.SESSION_SECRET;
+if (!sessionSecret) {
+  throw new Error("SESSION_SECRET environment variable is required");
+}
+
 export const sessionOptions: SessionOptions = {
-  password:
-    process.env.SESSION_SECRET ??
-    "complex_password_at_least_32_characters_long_dev_only",
+  password: sessionSecret,
   cookieName: AUTH_COOKIE,
   cookieOptions: {
     httpOnly: true,

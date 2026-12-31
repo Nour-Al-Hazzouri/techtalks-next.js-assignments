@@ -29,8 +29,7 @@ export async function POST(request: Request){
     // validate passed data 
     if (!title || 
         typeof title !== "string" || 
-        title.trim().length === 0 ||
-        !Number.isNaN(Number(title))
+        title.trim().length === 0
     ) {
         return Response.json(
             { error: "invalid title" },

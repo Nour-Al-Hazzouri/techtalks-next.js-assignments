@@ -1,7 +1,7 @@
 {
   "files.exclude": {
     "**/.git": true,
-    "**/.next": true,
+    "**/.next": false,
     "**/node_modules": true,
     "**/out": true,
     "**/dist": true,

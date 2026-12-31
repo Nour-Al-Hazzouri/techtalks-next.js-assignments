@@ -29,7 +29,7 @@ A university student council web application built with Next.js (App Router) and
   - Built the initial club directories, `page.tsx` files, and async `[id]` dynamic route logic to read `params` from the URL.
 - **AI-Assisted:**
   - Generated repetitive club/event pages after verifying the initial structure, plus Tailwind CSS styling.
-  - Generated `proxy.ts` and session cookie handling (`admin_session` in `lib/users.ts`) for `/admin` protection and login/logout redirects, as writing Next.js 16 `proxy.ts` from scratch was beyond my current comfort level. **Updated:** Rewrote `proxy.ts` from scratch after completing the review challenge, and updated `admin_session` to be signed/encrypted with `iron-session` (`lib/auth.ts`).
+  - Generated `proxy.ts` and session cookie handling (`admin_session` in `lib/users.ts`) for `/admin` protection and login/logout redirects, as writing Next.js 16 `proxy.ts` from scratch was beyond my current comfort level. **Updated:** Rewrote `proxy.ts` from scratch after completing the review challenge, and updated `admin_session` to be encrypted with `iron-session` (`lib/auth.ts`), which requires `SESSION_SECRET` to be set (throws an error if missing).
   - Generated design and styling completely (not relevant to learning next.js as a framework)
   - Introduced `[...slug]/page.tsx` to trigger `clubs/not-found.tsx`. **Updated:** Removed `[...slug]/page.tsx` after consolidating the four club folders into the single dynamic `clubs/[slug]` route with `notFound()`.
   - Updated the admin dashboard upcoming events stat to count dynamically from `EVENTS.length` (`lib/events.ts`) instead of hardcoding `12`.

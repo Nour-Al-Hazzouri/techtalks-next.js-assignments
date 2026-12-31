@@ -33,8 +33,35 @@ export default function AppointmentsPage() {
   }, []);
 
   useEffect(() => {
-    loadAppointments();
-  }, [loadAppointments]);
+    let cancelled = false;
+
+    async function fetchInitial() {
+      try {
+        const response = await fetch("/api/appointments", { cache: "no-store" });
+        if (!response.ok) {
+          throw new Error(`Request failed (${response.status})`);
+        }
+        const data: Appointment[] = await response.json();
+        if (!cancelled) {
+          setAppointments(data);
+        }
+      } catch (err) {
+        if (!cancelled) {
+          setError(err instanceof Error ? err.message : "Failed to load appointments");
+        }
+      } finally {
+        if (!cancelled) {
+          setLoading(false);
+        }
+      }
+    }
+
+    fetchInitial();
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   return (
     <main className="min-h-screen bg-zinc-950 px-6 py-12 text-zinc-100">

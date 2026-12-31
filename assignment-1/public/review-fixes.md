@@ -75,7 +75,15 @@
 - [x] **3. Sign/encrypt the session cookie with `iron-session`**
   - Replaced the raw `"admin-1"` cookie value with an encrypted `iron-session` cookie (`lib/auth.ts`), updating `loginAction`, `logoutAction`, and `proxy.ts`.
 
-  - **My note:** Oh, so just like when storing a password as we hash the value so that not even the owner of the app can see them, same concept is applicable for cookie that only the actual user can actually access what he's supposed to.
+---
+
+## Follow-Up Review Fixes #2
+
+- [x] **1. Remove hardcoded fallback `SESSION_SECRET` in `lib/auth.ts`**
+  - Removed the fallback password written in code so that if `SESSION_SECRET` is missing, `lib/auth.ts` throws an error instead of allowing anyone reading the public repo to forge an admin cookie.
+  - Added `.env.local.example` documenting the required `SESSION_SECRET` variable so anyone cloning the repo knows what to configure in `.env.local` to build and run the app.
+
+  - **My note:** I see — the AI originally added a fallback hardcoded secret because there was no `.env.local` file, allowing the app to build. After removing the fallback, `pnpm build` failed until I created a real `.env.local` with `SESSION_SECRET`. I added `.env.local.example` so anyone else can easily set up `.env.local` and build the app.
 
 ---
 
