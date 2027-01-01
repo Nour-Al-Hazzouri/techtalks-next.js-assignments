@@ -1,5 +1,9 @@
 # Campus Clubs — Next.js App Router Assignment
 
+## Status
+
+Complete
+
 A university student council web application built with Next.js (App Router) and Tailwind CSS.
 
 > **Exercise Specification:** See [public/campus-clubs.md](./public/campus-clubs.md) for the full assignment prompt and requirements.

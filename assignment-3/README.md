@@ -1,5 +1,9 @@
 # Assignment 3 — Clinic Booking API
 
+## Status
+
+Complete
+
 REST API for Dr. Rana's dental clinic built with Next.js 16 Route Handlers to prevent double bookings.
 
 > **Live Browser View:** Open `http://localhost:3000/appointments` (or click **View Appointments** from `/`) to see live entries and hit **Reload** after testing endpoints for easier assessment.

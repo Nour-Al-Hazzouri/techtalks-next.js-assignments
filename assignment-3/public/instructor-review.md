@@ -17,3 +17,19 @@ I tried to break it, and it held up. Double bookings, 10:05 after 10:00, fake da
   - Read it, then explain to me why React warns about it.
 
   - **My note:** From what I understand, `useEffect` is used in order to trigger a specific functionality after React is done rendering the component. And `useState` actually does quite the opposite of re-rendering the component in order to render a new state once the state is updated. So, if `useState` is introduced inside of `useEffect`, in some cases they might trigger a cascading effect of updating state and re-rendering it, and might even cause an infinite loop, such as `while(true)`. So, we should be careful using them together.
+
+---
+
+## Review #2 (Final)
+
+All four fixes work. Past dates are refused, `"2048"` is accepted, lint is clean, and the clubs project won't even build without the secret. That's exactly what I wanted.
+
+Your `useEffect` explanation is right too: updating state causes another render, so doing it carelessly inside an effect can cascade.
+
+- [x] **1. Compare dates in `Asia/Beirut` instead of UTC**
+  - Dr. Rana is in Jounieh; between midnight and 2 AM, UTC still sees yesterday.
+  - Updated `app/lib/logic/isValidDate.ts` with `isPastDate()` using `Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Beirut", ... })`.
+
+- [x] **2. Return the real error message for past dates**
+  - Previously returned `"invalid date (expected YYYY-MM-DD)"` even when the format was valid.
+  - Updated `POST`, `PATCH`, and `PUT` handlers to return `"date cannot be in the past"` when `isPastDate()` is true.

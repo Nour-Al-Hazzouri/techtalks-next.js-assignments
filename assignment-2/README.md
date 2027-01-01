@@ -1,5 +1,9 @@
 # Assignment 2
 
+## Status
+
+Complete
+
 See the assignment prompt and solution notes in [public/assignment.md](./public/assignment.md).
 See the instructor review and completed fixes in [public/review-fixes.md](./public/review-fixes.md).
 

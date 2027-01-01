@@ -6,7 +6,7 @@ import {
   appointments,
 } from "@/app/lib/appointments";
 import { hasSlotConflict } from "@/app/lib/logic/hasSlotConflict";
-import { isValidDate } from "@/app/lib/logic/isValidDate";
+import { isPastDate, isValidDate } from "@/app/lib/logic/isValidDate";
 import { isValidTime } from "@/app/lib/logic/isValidTime";
 import { parseId } from "@/app/lib/logic/parseId";
 
@@ -87,6 +87,12 @@ export async function PATCH(request: Request, context: RouteContext) {
     if (typeof date !== "string" || !isValidDate(date.trim())) {
       return Response.json(
         { error: "invalid date (expected YYYY-MM-DD)" },
+        { status: 400 }
+      );
+    }
+    if (isPastDate(date.trim())) {
+      return Response.json(
+        { error: "date cannot be in the past" },
         { status: 400 }
       );
     }
@@ -187,6 +193,12 @@ export async function PUT(request: Request, context: RouteContext) {
   if (!date || typeof date !== "string" || !isValidDate(date.trim())) {
     return Response.json(
       { error: "invalid date (expected YYYY-MM-DD)" },
+      { status: 400 }
+    );
+  }
+  if (isPastDate(date.trim())) {
+    return Response.json(
+      { error: "date cannot be in the past" },
       { status: 400 }
     );
   }

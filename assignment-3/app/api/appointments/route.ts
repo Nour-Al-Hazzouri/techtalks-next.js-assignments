@@ -6,7 +6,7 @@ import {
   appointments,
 } from "@/app/lib/appointments";
 import { hasSlotConflict } from "@/app/lib/logic/hasSlotConflict";
-import { isValidDate } from "@/app/lib/logic/isValidDate";
+import { isPastDate, isValidDate } from "@/app/lib/logic/isValidDate";
 import { isValidTime } from "@/app/lib/logic/isValidTime";
 
 // 1. Get the appointments list
@@ -58,10 +58,16 @@ export async function POST(request: Request) {
     );
   }
 
-  // Validate date format (YYYY-MM-DD)
+  // Validate date format (YYYY-MM-DD) and reject past dates (Asia/Beirut)
   if (!date || typeof date !== "string" || !isValidDate(date.trim())) {
     return Response.json(
       { error: "invalid date (expected YYYY-MM-DD)" },
+      { status: 400 }
+    );
+  }
+  if (isPastDate(date.trim())) {
+    return Response.json(
+      { error: "date cannot be in the past" },
       { status: 400 }
     );
   }
