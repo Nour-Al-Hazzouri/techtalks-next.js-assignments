@@ -4,9 +4,10 @@ import {
   AppointmentStatus,
   MIN_GAP_MINUTES,
   appointments,
+  getNextAppointmentId,
 } from "@/app/lib/appointments";
 import { hasSlotConflict } from "@/app/lib/logic/hasSlotConflict";
-import { isPastDate, isValidDate } from "@/app/lib/logic/isValidDate";
+import { isPastDate, isPastDateTime, isValidDate } from "@/app/lib/logic/isValidDate";
 import { isValidTime } from "@/app/lib/logic/isValidTime";
 
 // 1. Get the appointments list
@@ -98,6 +99,14 @@ export async function POST(request: Request) {
   const trimmedDate = date.trim();
   const trimmedTime = time.trim();
 
+  // Reject past times on the current day (Asia/Beirut)
+  if (isPastDateTime(trimmedDate, trimmedTime)) {
+    return Response.json(
+      { error: "date and time cannot be in the past" },
+      { status: 400 }
+    );
+  }
+
   // Check for slot conflicts on the same date (ignore cancelled appointments)
   if (appointmentStatus !== "cancelled" && hasSlotConflict(trimmedDate, trimmedTime)) {
     return Response.json(
@@ -106,10 +115,9 @@ export async function POST(request: Request) {
     );
   }
 
-  // Generate sequential numeric ID and save the new appointment
-  const nextId = Math.max(0, ...appointments.map((a) => a.id)) + 1;
+  // Generate monotonic numeric ID and save the new appointment
   const newAppointment: Appointment = {
-    id: nextId,
+    id: getNextAppointmentId(),
     patient: patient.trim(),
     service: service.trim(),
     date: trimmedDate,

@@ -1,5 +1,9 @@
 import { MIN_GAP_MINUTES, appointments } from "@/app/lib/appointments";
-import { toMinutes } from "@/app/lib/logic/toMinutes";
+
+// Convert a valid YYYY-MM-DD date and HH:MM time into epoch minutes (handles midnight rollover)
+function toEpochMinutes(date: string, time: string): number {
+  return Date.parse(`${date}T${time}:00Z`) / 60000;
+}
 
 // Check whether a date/time conflicts with any active (non-cancelled) appointment.
 // Optionally pass excludeId to ignore the appointment currently being updated.
@@ -8,11 +12,10 @@ export function hasSlotConflict(
   time: string,
   excludeId?: number
 ): boolean {
-  const requestedMinutes = toMinutes(time);
+  const requestedMinutes = toEpochMinutes(date, time);
   return appointments.some((existing) => {
     if (excludeId !== undefined && existing.id === excludeId) return false;
     if (existing.status === "cancelled") return false;
-    if (existing.date !== date) return false;
-    return Math.abs(toMinutes(existing.time) - requestedMinutes) < MIN_GAP_MINUTES;
+    return Math.abs(toEpochMinutes(existing.date, existing.time) - requestedMinutes) < MIN_GAP_MINUTES;
   });
 }

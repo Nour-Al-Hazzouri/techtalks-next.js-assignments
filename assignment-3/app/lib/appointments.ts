@@ -31,3 +31,10 @@ export const appointments: Appointment[] = [
     status: "pending",
   },
 ];
+
+// Monotonic ID counter so deleted IDs are never reused
+let nextAppointmentId = Math.max(0, ...appointments.map((a) => a.id)) + 1;
+
+export function getNextAppointmentId(): number {
+  return nextAppointmentId++;
+}

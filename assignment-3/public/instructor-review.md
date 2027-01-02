@@ -33,3 +33,17 @@ Your `useEffect` explanation is right too: updating state causes another render,
 - [x] **2. Return the real error message for past dates**
   - Previously returned `"invalid date (expected YYYY-MM-DD)"` even when the format was valid.
   - Updated `POST`, `PATCH`, and `PUT` handlers to return `"date cannot be in the past"` when `isPastDate()` is true.
+
+---
+
+## Follow-Up Review
+
+- [x] **1. Reject past times on the current day (`Asia/Beirut`)**
+  - A booking for 8 AM today was still accepted in the evening.
+  - Added `isPastDateTime(date, time)` in `app/lib/logic/isValidDate.ts` using `Intl.DateTimeFormat` with `timeZone: "Asia/Beirut"` and `hourCycle: "h23"` (no UDP/NTP server needed).
+  - Wired into `POST`, `PATCH` (when `date` or `time` is updated, while still allowing cancellations), and `PUT`.
+
+- [x] **2. Additional edge-case hardening**
+  - `hasSlotConflict.ts`: compares full UTC epoch minute deltas instead of requiring `existing.date === date`, closing the midnight-rollover gap (e.g., `23:45` vs `00:05` next day).
+  - `parseId.ts`: rejects leading zeros, whitespace, and scientific notation with `/^[1-9]\d*$/` and `Number.isSafeInteger()`.
+  - `appointments.ts`: replaced `Math.max(...) + 1` with a monotonic `getNextAppointmentId()` counter so deleted IDs are never reused.

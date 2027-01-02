@@ -6,7 +6,7 @@ import {
   appointments,
 } from "@/app/lib/appointments";
 import { hasSlotConflict } from "@/app/lib/logic/hasSlotConflict";
-import { isPastDate, isValidDate } from "@/app/lib/logic/isValidDate";
+import { isPastDate, isPastDateTime, isValidDate } from "@/app/lib/logic/isValidDate";
 import { isValidTime } from "@/app/lib/logic/isValidTime";
 import { parseId } from "@/app/lib/logic/parseId";
 
@@ -124,6 +124,18 @@ export async function PATCH(request: Request, context: RouteContext) {
     nextStatus = status as AppointmentStatus;
   }
 
+  // Reject moving an active appointment into a past date/time (Asia/Beirut)
+  if (
+    (date !== undefined || time !== undefined) &&
+    nextStatus !== "cancelled" &&
+    isPastDateTime(nextDate, nextTime)
+  ) {
+    return Response.json(
+      { error: "date and time cannot be in the past" },
+      { status: 400 }
+    );
+  }
+
   // If the updated appointment is active, ensure its slot doesn't conflict with another
   if (
     nextStatus !== "cancelled" &&
@@ -224,6 +236,14 @@ export async function PUT(request: Request, context: RouteContext) {
   const trimmedDate = date.trim();
   const trimmedTime = time.trim();
   const nextStatus = status as AppointmentStatus;
+
+  // Reject past times on the current day for active appointments (Asia/Beirut)
+  if (nextStatus !== "cancelled" && isPastDateTime(trimmedDate, trimmedTime)) {
+    return Response.json(
+      { error: "date and time cannot be in the past" },
+      { status: 400 }
+    );
+  }
 
   // Check for conflicts against other active appointments
   if (
